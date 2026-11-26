@@ -21,8 +21,8 @@ export default async function Watch({
   await requireDeviceAccess(user, `/watch/${slug}`);
   const item = await getCatalogItem(slug);
   if (!item) notFound();
-  if (!canPlayOnDevice(item.kind, (await headers()).get("user-agent"))) {
-    return <main className="watch-page"><div className="watch-note"><b>Энэ киног утаснаас үзнэ үү</b><span>PC дээр зөвхөн олон ангит кино үзэх боломжтой.</span></div></main>;
+  if (!canPlayOnDevice(item, (await headers()).get("user-agent"))) {
+    return <main className="watch-page"><div className="watch-note"><b>Босоо драмыг утаснаас үзнэ үү</b><span>PC дээр босоо драм үзэх боломжгүй.</span></div></main>;
   }
   await requireContentAccess(user, item);
   if (item.age === "18+") await requireAdultAccess(user, `/watch/${slug}`);
