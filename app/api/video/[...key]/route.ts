@@ -6,6 +6,7 @@ import { cookies } from "next/headers";
 import { verifyVideoAccessToken } from "@/lib/video-access";
 import { hasContentAccess } from "@/lib/content-access";
 import type { ContentItem } from "@/lib/content";
+import { canPlayOnDevice } from "@/lib/desktop-playback";
 
 export const runtime = "nodejs";
 
@@ -36,6 +37,7 @@ async function authorize(request: Request, key: string) {
     .eq("video_key", key)
     .maybeSingle();
   if (!data) return { error: new Response("Not found", { status: 404 }) };
+  if (!canPlayOnDevice(data.kind, request.headers.get("user-agent"))) return { error: new Response("Desktop playback is limited to series", { status: 403 }) };
   const genreRows = data.genres as unknown as { genres: { name: string } | null }[] | null;
   const genre = genreRows?.map((row) => row.genres?.name).filter((name): name is string => Boolean(name)) ?? [];
   const accessItem = {
