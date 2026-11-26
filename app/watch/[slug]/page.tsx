@@ -8,6 +8,8 @@ import { requireContentAccess } from "@/lib/content-access";
 import { listMovies } from "@/lib/movies";
 import { isVerticalDrama } from "@/lib/vertical-drama";
 import { signedR2PlaybackUrl } from "@/lib/r2";
+import { canPlayOnDevice } from "@/lib/desktop-playback";
+import { headers } from "next/headers";
 export const dynamic = "force-dynamic";
 export default async function Watch({
   params,
@@ -19,6 +21,9 @@ export default async function Watch({
   await requireDeviceAccess(user, `/watch/${slug}`);
   const item = await getCatalogItem(slug);
   if (!item) notFound();
+  if (!canPlayOnDevice(item.kind, (await headers()).get("user-agent"))) {
+    return <main className="watch-page"><div className="watch-note"><b>Энэ киног утаснаас үзнэ үү</b><span>PC дээр зөвхөн олон ангит кино үзэх боломжтой.</span></div></main>;
+  }
   await requireContentAccess(user, item);
   if (item.age === "18+") await requireAdultAccess(user, `/watch/${slug}`);
   if (item.age !== "18+" && isVerticalDrama(item) && item.videoKey) {
