@@ -37,7 +37,6 @@ async function authorize(request: Request, key: string) {
     .eq("video_key", key)
     .maybeSingle();
   if (!data) return { error: new Response("Not found", { status: 404 }) };
-  if (!canPlayOnDevice(data.kind, request.headers.get("user-agent"))) return { error: new Response("Desktop playback is limited to series", { status: 403 }) };
   const genreRows = data.genres as unknown as { genres: { name: string } | null }[] | null;
   const genre = genreRows?.map((row) => row.genres?.name).filter((name): name is string => Boolean(name)) ?? [];
   const accessItem = {
@@ -49,6 +48,7 @@ async function authorize(request: Request, key: string) {
     age: data.age_rating,
     genre,
   } as ContentItem;
+  if (!canPlayOnDevice(accessItem, request.headers.get("user-agent"))) return { error: new Response("Vertical dramas require a mobile device", { status: 403 }) };
   if (!(await hasContentAccess(user, accessItem))) return { error: new Response("Rental required", { status: 403 }) };
   if (user.role !== "admin") {
     const deviceId = (await cookies()).get("khuree-device-id")?.value;
