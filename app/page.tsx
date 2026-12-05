@@ -81,12 +81,12 @@ export default async function Home() {
       <RecentlyWatched />
       <LiveNowTopFive />
       <HomeRail kicker="ОДОО ҮЗЭХ" title="Шинээр нэмэгдсэн" href="/movies" items={items} />
-      <HomeRail kicker="ТӨЛБӨРГҮЙ ҮЗЭХ" title="Үнэгүй" href="/free" items={free} />
-      <HomeRail kicker="БҮРЭН ХЭМЖЭЭНИЙ" title="Кино" href="/movies" items={movies} />
       <HomeRail kicker="БОСООГООР ҮЗЭХ" title="Босоо драма" href="/vertical" items={verticalDramas} />
+      <HomeRail kicker="БҮРЭН ХЭМЖЭЭНИЙ" title="Кино" href="/movies" items={movies} />
       <HomeRail kicker="АНГИ БҮР ШИНЭ ТҮҮХ" title="Олон ангит" href="/series" items={series} />
       <HomeRail kicker="ҮЗЭГЧДИЙН СОНГОЛТ" title="Их үзэлттэй" href="/movies" items={popular} />
       <HomeRail kicker="НАСАНД ХҮРЭГЧДЭД" title="+18" href="/adult" items={adult} blurPosters />
+      <HomeRail kicker="ТӨЛБӨРГҮЙ ҮЗЭХ" title="Үнэгүй" href="/free" items={free} />
     </main>
   );
 }
